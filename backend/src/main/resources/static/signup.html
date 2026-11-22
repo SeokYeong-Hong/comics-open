@@ -1,0 +1,40 @@
+
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comics Open 크롬 확장프로그램 프로젝트 공식 소개 및 고객지원">
+  <title>회원가입 | Comics Open</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="signup">
+  <header id="siteHeader" class="site-header"></header>
+  <main id="mainContent">
+    <section class="page-heading">
+      <div class="eyebrow">ACCOUNT</div>
+      <h1>회원가입</h1>
+      <p>Comics Open 계정을 만들고 게시판과 문의 기능을 이용해 보세요.</p>
+    </section>
+    <section class="section form-section">
+      <form id="signupForm" class="form-card account-form">
+        <label for="accountName">닉네임</label>
+        <input id="accountName" minlength="2" maxlength="30" required placeholder="2~30자">
+
+        <label for="accountEmail">이메일</label>
+        <input id="accountEmail" type="email" autocomplete="email" required placeholder="이메일 주소">
+
+        <label for="accountPassword">비밀번호</label>
+        <input id="accountPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="8자 이상">
+
+        <button type="submit" class="primary">회원가입</button>
+        <p id="accountMessage" class="form-message" aria-live="polite"></p>
+        <p class="muted">이미 계정이 있나요? <a class="text-link" href="login.html">로그인</a></p>
+      </form>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+</body>
+</html>

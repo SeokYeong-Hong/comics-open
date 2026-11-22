@@ -1,6 +1,8 @@
+
 package com.comicsopen.web.controller;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.*;
 import org.springframework.util.LinkedMultiValueMap;
@@ -13,6 +15,7 @@ import java.util.Map;
 import java.util.Set;
 
 @RestController
+@ConditionalOnProperty(name="comics.translation.enabled", havingValue="true")
 @RequestMapping("/api/translation")
 public class TranslationController {
     private final RestTemplate client = new RestTemplate();

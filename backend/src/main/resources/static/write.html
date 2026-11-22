@@ -1,0 +1,50 @@
+
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comics Open 크롬 확장프로그램 프로젝트 공식 소개 및 고객지원">
+  <title>글쓰기 | Comics Open</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="write">
+  <header id="siteHeader" class="site-header"></header>
+  <main id="mainContent">
+    <section class="page-heading">
+      <div class="eyebrow">COMMUNITY</div>
+      <h1 id="writeHeading">게시글 작성</h1>
+      <p>게시판에 새로운 글을 남겨보세요.</p>
+    </section>
+    <section class="section narrow">
+      <div id="writeLoginNotice" class="info-panel" hidden>
+        글을 작성하려면 로그인이 필요합니다.
+        <a class="text-link" id="writeLoginLink" href="login.html">로그인하러 가기 →</a>
+      </div>
+
+      <form id="postForm" class="form-card">
+        <label for="postCategory">게시판 선택</label>
+        <select id="postCategory">
+          <option value="BOARD">자유게시판</option>
+          <option value="QNA">Q&amp;A 게시판</option>
+        </select>
+
+        <label for="postTitle">제목</label>
+        <input id="postTitle" maxlength="80" required placeholder="제목을 입력하세요">
+
+        <label for="postContent">내용</label>
+        <textarea id="postContent" maxlength="2000" required placeholder="내용을 입력하세요"></textarea>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="postSubmit">글 등록</button>
+          <a class="outline" id="writeCancel" href="board.html">취소</a>
+        </div>
+        <p id="postMessage" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+</body>
+</html>
