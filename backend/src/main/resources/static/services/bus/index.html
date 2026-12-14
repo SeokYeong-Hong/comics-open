@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f7f5">
+  <title>경기버스 | 버스 도착 정보</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="경기버스 홈">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32">
+          <path d="M8 23V10a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v13"></path>
+          <path d="M8 15h16M8 21h16M12 25v2m8-2v2M12 11h.01M20 11h.01"></path>
+          <circle cx="11" cy="21" r="1"></circle>
+          <circle cx="21" cy="21" r="1"></circle>
+        </svg>
+      </span>
+      <span>경기버스</span>
+    </a>
+    <span class="header-label"><i></i> 경기도 실시간 버스 정보</span>
+  </header>
+
+  <main class="main-content">
+    <section class="page-intro">
+      <p class="eyebrow">GYEONGGI BUS INFORMATION</p>
+      <h1>버스 도착 정보를<br><span>간편하게 확인하세요.</span></h1>
+      <p class="intro-description">정류소를 검색하면 경기도 버스의 실시간 도착 정보를 알려드려요. (서버 API 설정 필요)</p>
+    </section>
+
+    <section hidden class="api-card" aria-labelledby="api-title">
+      <div class="api-card-heading">
+        <span class="api-key-icon" aria-hidden="true">KEY</span>
+        <div>
+          <h2 id="api-title">공공데이터 API 인증키</h2>
+          <p>발급받은 인증키를 해당 API 입력란에 각각 넣어 주세요.</p>
+        </div>
+      </div>
+      <form class="api-key-form" id="api-key-form">
+        <label class="api-key-field" for="station-service-key">
+          <span>정류소 조회 API 키</span>
+          <input
+            id="station-service-key"
+            name="stationServiceKey"
+            type="password"
+            placeholder="정류소 조회 API 인증키"
+            autocomplete="off"
+            required
+          >
+        </label>
+        <label class="api-key-field" for="arrival-service-key">
+          <span>버스도착정보 API 키</span>
+          <input
+            id="arrival-service-key"
+            name="arrivalServiceKey"
+            type="password"
+            placeholder="버스도착정보 API 인증키"
+            autocomplete="off"
+            required
+          >
+        </label>
+        <button class="button button-dark" type="submit">두 키 적용</button>
+      </form>
+      <p class="api-status" id="api-status" role="status" aria-live="polite">
+        정류소 검색과 도착 정보 조회를 위해 두 API 모두 활용 신청 및 승인이 필요합니다.
+      </p>
+      <div class="api-links">
+        <a href="https://www.data.go.kr/data/15080666/openapi.do" target="_blank" rel="noopener noreferrer">정류소 조회 API 신청</a>
+        <a href="https://www.data.go.kr/data/15080346/openapi.do" target="_blank" rel="noopener noreferrer">버스도착정보 API 신청</a>
+      </div>
+    </section>
+
+    <section class="search-section" aria-labelledby="search-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FIND A BUS STOP</p>
+          <h2 id="search-title">정류소 검색</h2>
+        </div>
+        <span class="step-badge">01</span>
+      </div>
+      <form class="search-form" id="station-search-form">
+        <label class="visually-hidden" for="station-keyword">정류소명 또는 번호</label>
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 4.5 4.5"></path>
+          </svg>
+        </span>
+        <input
+          id="station-keyword"
+          name="keyword"
+          type="search"
+          placeholder="정류소 이름 또는 번호를 입력하세요"
+          autocomplete="off"
+          required
+          disabled
+        >
+        <button class="button button-primary" id="search-button" type="submit" disabled>검색</button>
+      </form>
+      <p class="message" id="search-message" role="status" aria-live="polite">
+        인증키를 적용한 뒤 정류소를 검색해 주세요.
+      </p>
+      <div class="station-results" id="station-results" aria-label="정류소 검색 결과"></div>
+    </section>
+
+    <section class="arrival-section" id="arrival-section" aria-labelledby="arrival-title" hidden>
+      <div class="section-heading arrival-heading">
+        <div>
+          <p class="eyebrow">LIVE ARRIVALS</p>
+          <h2 id="arrival-title">도착 정보</h2>
+        </div>
+        <button class="button button-refresh" id="refresh-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 7v5h-5M4.6 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5m10.4 3a7.5 7.5 0 0 1-12.6 2L4 12"></path>
+          </svg>
+          새로고침
+        </button>
+      </div>
+      <div class="selected-stop">
+        <span class="stop-pin" aria-hidden="true">●</span>
+        <div>
+          <h3 id="selected-station-name"></h3>
+          <p id="selected-station-meta"></p>
+        </div>
+        <span class="live-badge"><i></i> 실시간</span>
+      </div>
+      <p class="message arrival-message" id="arrival-message" role="status" aria-live="polite"></p>
+      <div class="arrival-list" id="arrival-list"></div>
+      <p class="updated-at" id="updated-at"></p>
+    </section>
+
+    <aside class="notice">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <p>
+        경기도 공공데이터포털 API를 사용합니다. 브라우저에서 직접 호출하므로 인증키가 개발자 도구에 노출될 수 있습니다.
+        실제 배포 서비스에서는 서버를 통한 API 요청을 권장합니다.
+      </p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>DATA SOURCE</span>
+    <a href="https://www.data.go.kr/data/15080346/openapi.do" target="_blank" rel="noopener noreferrer">
+      경기도 버스도착정보 조회 API
+    </a>
+    <span class="footer-divider">·</span>
+    <a href="https://www.data.go.kr/data/15080666/openapi.do" target="_blank" rel="noopener noreferrer">
+      경기도 정류소 조회 API
+    </a>
+  </footer>
+
+  <script src="script.js"></script>
+<a class="return-to-comics" href="/" aria-label="Comics Open 홈페이지로 돌아가기">← Comics Open</a>
+<style>
+.return-to-comics{position:fixed;right:16px;bottom:18px;z-index:5000;padding:11px 16px;border-radius:999px;background:#221c48;color:white!important;font:700 13px Arial,'Malgun Gothic',sans-serif;text-decoration:none!important;box-shadow:0 5px 24px #0005;border:1px solid #a99aff}
+.return-to-comics:hover{background:#40317d}
+.return-to-comics:focus-visible{outline:3px solid #ffcc55}
+</style>
+</body>
+</html>
